@@ -25,11 +25,12 @@ body {
 
 a {
   color: var(--accent);
-  text-decoration: none;
+  text-underline-offset: 0.18em;
 }
 
-a:hover {
-  text-decoration: underline;
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
 .page-shell {
@@ -68,6 +69,11 @@ a:hover {
   margin-bottom: 0.55rem;
 }
 
+.contact-block h2 {
+  margin-bottom: 0.4rem;
+  font-size: 1.15rem;
+}
+
 .main-column {
   min-width: 0;
 }
@@ -79,6 +85,7 @@ a:hover {
 
 h1,
 h2,
+h3,
 p,
 ol,
 ul {
@@ -98,10 +105,14 @@ h2 {
   font-weight: 600;
 }
 
+h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.12rem;
+}
+
 .subtitle,
-.intro,
-.publication-list,
-.remarks-list {
+.content-section p,
+.publication-list {
   font-size: 1.05rem;
   color: var(--muted);
 }
@@ -110,15 +121,21 @@ h2 {
   margin-bottom: 1rem;
 }
 
-.intro {
+.content-section p {
   line-height: 1.8;
+}
+
+.content-section p:last-child {
+  margin-bottom: 0;
 }
 
 .links-row {
   display: flex;
-  gap: 0.6rem;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
   align-items: center;
   margin-top: 1rem;
+  margin-bottom: 0;
   font-size: 0.98rem;
 }
 
@@ -127,26 +144,27 @@ h2 {
   border-bottom: 1px solid var(--line);
 }
 
-.publication-list,
-.remarks-list {
+.content-section article + article {
+  margin-top: 1.5rem;
+}
+
+.publication-list {
   margin-bottom: 0;
   padding-left: 1.25rem;
   line-height: 1.85;
 }
 
-.remarks-list {
-  list-style: none;
-  padding-left: 0;
+.cv-page {
+  max-width: 46rem;
 }
 
-.publication-list li + li,
-.remarks-list li + li {
-  margin-top: 0.8rem;
+.cv-nav {
+  margin-bottom: 2rem;
 }
 
 @media (max-width: 640px) {
   .page-shell {
-    width: min(100vw - 1rem, 100%);
+    width: calc(100% - 2rem);
     padding: 1.5rem 0 2rem;
   }
 
@@ -157,13 +175,40 @@ h2 {
 
   .sidebar {
     position: static;
+    display: grid;
+    grid-template-columns: minmax(70px, 110px) 1fr;
+    gap: 1.25rem;
+    align-items: center;
   }
 
-  .profile-photo {
-    max-width: 260px;
+  .contact-block {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  .cv-page {
+    width: 100%;
+    max-width: none;
+    padding: 0;
   }
 
-  .links-row {
-    flex-wrap: wrap;
+  .cv-nav {
+    display: none;
+  }
+
+  .cv-page .content-section {
+    padding: 1rem 0;
+    break-inside: avoid;
+  }
+
+  .cv-page a {
+    color: inherit;
   }
 }
