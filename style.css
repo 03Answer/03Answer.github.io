@@ -144,10 +144,6 @@ h3 {
   border-bottom: 1px solid var(--line);
 }
 
-.content-section article + article {
-  margin-top: 1.5rem;
-}
-
 .publication-list {
   margin-bottom: 0;
   padding-left: 1.25rem;
